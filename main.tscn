@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://df5kcbay64u2d"]
+
+[ext_resource type="Script" uid="uid://bt5cxpfytgoyo" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://ds6o3yi3bjje7" path="res://pipe.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://0p2sa5l3kvwq" path="res://player.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://l8qbqbdv6xx2" path="res://hud.tscn" id="4_1bvp3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(1154, 20)
+
+[node name="Main" type="Node" unique_id=2016870287]
+script = ExtResource("1_0xm2m")
+pipe_scene = ExtResource("2_1bvp3")
+
+[node name="StartTimer" type="Timer" parent="." unique_id=2041953098]
+wait_time = 2.0
+one_shot = true
+
+[node name="PipeTimer" type="Timer" parent="." unique_id=1905856217]
+wait_time = 3.0
+
+[node name="StartPosition" type="Marker2D" parent="." unique_id=1802765287]
+position = Vector2(240, 324)
+
+[node name="PipeSpawnLocation" type="Node2D" parent="." unique_id=598945826]
+position = Vector2(1152, 324)
+
+[node name="Player" parent="." unique_id=2003351701 instance=ExtResource("2_h2yge")]
+collision_mask = 7
+
+[node name="HUD" parent="." unique_id=641012054 instance=ExtResource("4_1bvp3")]
+
+[node name="Ceiling" type="StaticBody2D" parent="." unique_id=394090080]
+position = Vector2(1, -128)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling" unique_id=1050293811]
+position = Vector2(576, 10)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="timeout" from="PipeTimer" to="." method="_on_pipe_timer_timeout"]
+[connection signal="hit" from="Player" to="." method="game_over"]
+[connection signal="passed" from="Player" to="." method="_on_player_passed"]
